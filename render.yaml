@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: next-set-training
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
