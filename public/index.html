@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <title>Next Set — Strength Log</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell masthead">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">▮━▮</span> NEXT<span class="lime">SET</span></a>
+    <div class="switch" aria-label="Training workspace">
+      <button type="button" id="demo" aria-pressed="true">Sample data</button>
+      <button type="button" id="personal" aria-pressed="false">My training</button>
+    </div>
+  </div></header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">STRENGTH LOG</p><h1>Training dashboard</h1></div>
+      <div class="exercise-field"><label for="exercise">Exercise</label><select id="exercise"></select></div>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <div class="grid">
+      <section class="panel progress" aria-labelledby="progress-title">
+        <div class="panel-head"><div><p class="eyebrow">PERFORMANCE</p><h2 id="progress-title">Progress</h2></div>
+          <label class="metric-label"><span class="sr">Chart metric</span><select id="metric"><option value="estimatedMax">Estimated 1-rep max</option><option value="volume">Working volume</option><option value="best">Best set weight</option></select></label>
+        </div>
+        <div class="stats">
+          <div><span>Best working set</span><strong id="best">—</strong></div>
+          <div><span>Latest volume</span><strong id="volume">—</strong></div>
+          <div><span>Sessions logged</span><strong id="count">—</strong></div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Progress chart. Matching data is available in session history below."></canvas><p id="empty" hidden>No working sets to chart yet.</p></div>
+        <div class="chart-label" id="chart-label"></div>
+      </section>
+      <section class="panel next" aria-labelledby="next-title">
+        <p class="eyebrow">PROGRESSION</p><h2 id="next-title">Your next set</h2>
+        <div class="recommendation"><strong id="next-weight">—</strong><span> lb</span></div>
+        <p id="next-reason">Loading training history…</p>
+        <details>
+          <summary id="plan-label">Training targets</summary>
+          <form id="plan-form">
+            <label>Minimum reps<input type="number" name="low" min="1" max="30" required></label>
+            <label>Maximum reps<input type="number" name="high" min="1" max="30" required></label>
+            <label>Working sets<input type="number" name="target" min="1" max="10" required></label>
+            <label>Increment (lb)<input type="number" name="step" min=".25" max="50" step=".25" required></label>
+            <button class="secondary" type="submit">Save targets</button>
+          </form>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="history-title">
+        <div class="panel-head"><div><p class="eyebrow">TRAINING HISTORY</p><h2 id="history-title">Sessions</h2></div><span id="history-caption"></span></div>
+        <div id="history"></div>
+      </section>
+      <section class="panel" aria-labelledby="log-title">
+        <div class="panel-head"><div><p class="eyebrow">WORKOUT LOGGER</p><h2 id="log-title">Log a session</h2></div><button id="cancel" type="button" class="secondary" hidden>Cancel edit</button></div>
+        <p id="log-hint"></p>
+        <form id="session-form">
+          <label class="date">Session date<input type="date" name="date" required></label>
+          <div id="sets"></div>
+          <div class="actions"><button type="button" class="secondary" id="add">+ Add set</button><button type="submit" class="primary" id="save">Save session</button></div>
+        </form>
+      </section>
+    </div>
+    <footer>NEXT SET <span>Weights in pounds</span></footer>
+  </main>
+</body>
+</html>
